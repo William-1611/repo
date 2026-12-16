@@ -37,12 +37,6 @@ py -3.12 -m pip install -r ticket-printer\requirements.txt
 
 安装版、便携版和解包版共用当前 Windows 用户的单实例锁。重复启动会恢复并聚焦已运行的窗口，不会新增应用进程；便携版仍使用各自独立的数据目录。
 
-## 软件自动更新
-
-Windows 安装版与便携版会通过 `electron-updater` 检查 GitHub Releases，并在发现新版本时显示更新弹窗和版本说明。安装版可在弹窗内下载并安装：常规版本优先使用 electron-builder 生成的 `.blockmap` 差分下载，若缺少可用的旧版 blockmap 则会回退下载完整安装程序；主版本号变化时强制完整下载。便携版仅检查并提醒，不会自动下载或覆盖正在运行的程序；请关闭软件后用新版便携包替换旧版，数据目录不会被清除。开发模式及指定自定义用户数据目录的运行不触发更新检查；软件更新不会删除 `userData` 中的本机数据库。
-
-更新日志维护在 `CHANGELOG.md`。每次发行需增加对应版本章节；`npm run release:notes` 会生成该版本的 `release-notes.md`，并随 `latest.yml` 发布，使客户端弹窗可直接显示具体内容。使用 `npm run dist:update-clients` 可验证代码并只生成更新版安装包、便携版、`.blockmap` 和 `latest.yml`，解包版会保留不变。发布构建默认使用 `--publish never`，不会自动登录或上传 GitHub；发布者需将安装包、便携包、`latest.yml` 和 `.blockmap` 上传至 GitHub Release。`release-manifest.json` 可用 `npm run release:manifest:update-clients` 校验定向发行资产 SHA-256；不要把发布凭证写入源码或客户端。
-
 ## 工票打印
 
 “工作台 → 工票打印”会自动同步当前项目的在职工人档案，按工号复用员工姓名、工种、付款账号、TIN、NSSF、工长及工资标准。桌面版进入模块后先显示完整操作界面并同步档案；已保存模板的工作表预览在后台恢复，不阻塞工人档案同步。工票模板、字段映射、按工号选择/范围/全员打印、打印队列进度以及多工号工票合并 PDF 使用本机工票打印运行组件处理；这不代表整个应用不联网，若启用云端协作，工资数据会按云同步范围上传，详见“云端协作与数据删除”。桌面版导出 PDF 时使用应用的原生“另存为”对话框，避免嵌入页面的浏览器文件选择器限制；独立浏览器运行仍使用浏览器自身的保存方式。打印或 PDF 导出需要本机安装 WPS 表格或 Microsoft Excel，实际打印还需要已配置的 Windows 默认打印机。离职和辞退人员不会进入该模块的打印选择列表。
